@@ -1,0 +1,23 @@
+{
+  "name": "fundme",
+  "version": "1.0.0",
+  "description": "FundMe - 区块链众筹平台",
+  "scripts": {
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "backend": "cd backend && npm run dev",
+    "server": "cd backend && npm run dev:server",
+    "deploy": "cd backend && npm run deploy:localhost",
+    "frontend": "cd frontend && npm start",
+    "dev": "concurrently \"npm run backend\" \"npm run server\" \"npm run deploy\" \"npm run frontend\"",
+    "setup": "npm run install:all && npm run deploy",
+    "start:backend": "cd backend && npm run dev",
+    "start:frontend": "cd frontend && npm start",
+    "init-db": "cd backend && node init-db.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "react-icons": "^5.5.0"
+  }
+}

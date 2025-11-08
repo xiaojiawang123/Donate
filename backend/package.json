@@ -1,0 +1,53 @@
+{
+  "name": "fundme-backend",
+  "version": "1.0.0",
+  "description": "FundMe smart contract backend",
+  "main": "index.js",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy": "hardhat deploy",
+    "deploy:localhost": "hardhat deploy --network localhost",
+    "deploy:sepolia": "hardhat deploy --network sepolia --tags FundMePlatform",
+    "deploy:goerli": "hardhat deploy --network goerli",
+    "deploy:mainnet": "hardhat deploy --network mainnet",
+    "node": "hardhat node",
+    "dev": "concurrently \"npm run dev:sepolia\" \"npm run dev:server\"",
+    "dev:sepolia": "hardhat run scripts/dev-sepolia.js --network sepolia",
+    "dev:server": "npm run test-mongodb && node services/server.js",
+    "server": "npm run test-mongodb && node services/server.js",
+    "init-db": "node init-db.js",
+    "test-mongodb": "node test-mongodb.js",
+    "clean": "hardhat clean",
+    "verify": "hardhat verify",
+    "generate-contract-info": "node generate-contract-info.js",
+    "deploy:full": "hardhat deploy --network localhost && npm run generate-contract-info",
+    "test:sepolia": "hardhat test --network sepolia",
+    "test:connection": "node scripts/test-sepolia-connection.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.0",
+    "concurrently": "^9.2.0",
+    "dotenv": "^16.6.1",
+    "hardhat": "^2.26.3",
+    "hardhat-deploy": "^0.12.0",
+    "hardhat-deploy-ethers": "^0.4.2",
+    "prettier": "^3.6.2"
+  },
+  "dependencies": {
+    "@alicloud/sms-sdk": "^1.1.6",
+    "@openzeppelin/contracts": "^5.4.0",
+    "axios": "^1.6.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "ethers": "^6.0.0",
+    "express": "^4.21.2",
+    "form-data": "^4.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.17.2",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^7.0.10"
+  }
+}
